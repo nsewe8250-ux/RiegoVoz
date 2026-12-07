@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiegoVoz</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <a href="#contenido" class="saltar">
+        Saltar al panel de control
+    </a>
+
+    <header>
+        <h1>RiegoVoz</h1>
+        <p>Sistema de riego inteligente y accesible</p>
+    </header>
+
+    <main id="contenido">
+
+        <h2>Panel de control</h2>
+        <p>Controla tu sistema de riego fácilmente.</p>
+
+        <section aria-labelledby="tituloModo">
+            <h3 id="tituloModo">Modo de funcionamiento</h3>
+
+            <button onclick="seleccionarModo('automatico')"
+                aria-label="Activar modo automático. El sensor controla el riego.">
+                Modo automático
+            </button>
+
+            <button onclick="seleccionarModo('manual')"
+                aria-label="Activar modo manual. Tú controlas el riego.">
+                Modo manual
+            </button>
+
+            <p id="modoActual" aria-live="polite">
+                Modo seleccionado: Ninguno
+            </p>
+        </section>
+
+        <section aria-labelledby="tituloControl">
+            <h3 id="tituloControl">Control del riego</h3>
+
+            <button onclick="activarRiego()"
+                aria-label="Activar el riego">
+                Activar riego
+            </button>
+
+            <button onclick="detenerRiego()"
+                aria-label="Detener el riego">
+                Detener riego
+            </button>
+        </section>
+
+        <section aria-labelledby="tituloAccesibilidad">
+            <h3 id="tituloAccesibilidad">Accesibilidad</h3>
+
+            <button onclick="controlVoz()">
+                Control por voz
+            </button>
+
+            <button onclick="leerPantalla()">
+                Escuchar información
+            </button>
+
+            <button onclick="cambiarLetra(2)">
+                Aumentar letra
+            </button>
+
+            <button onclick="cambiarLetra(-2)">
+                Disminuir letra
+            </button>
+        </section>
+
+        <section aria-labelledby="tituloSistema">
+            <h3 id="tituloSistema">Estado del sistema</h3>
+
+            <div id="alertaRiego"
+                class="alerta detenido"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true">
+
+                <span id="iconoRiego" aria-hidden="true">⏳</span>
+
+                <h3 id="tituloRiego">ESPERANDO DATOS</h3>
+
+                <p id="mensajeRiego">
+                    Conectando con el sistema.
+                </p>
+            </div>
+
+            <p id="humedad">
+                Humedad: Sin datos
+            </p>
+
+            <p id="estado">
+                Estado del riego: Desconocido
+            </p>
+
+            <p id="conexion">
+                Conexión ESP32: Sin conectar
+            </p>
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
